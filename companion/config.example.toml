@@ -1,0 +1,31 @@
+# Copy to config.toml and edit. config.toml is git-ignored (it holds the token).
+
+[bot]
+# hennessy's WebSocket endpoint on your home server (LAN IP + GSM_PORT from the bot's .env)
+url = ""
+# must match GSM_TOKEN in the bot's .env
+token = "change-me"
+
+[game]
+# must match [Net] Port in gsm-sa.ini
+port = 42169
+
+[tts]
+# "sapi" uses Windows voices. "xtts" and "chatterbox" require separate model setup.
+engine = "sapi"
+device = "cuda"          # "cuda" or "cpu"
+# where the XTTS weights live between calls (the GPU is shared with the game):
+#   "offload" = system RAM, moved to the GPU while rendering
+#   "gpu"     = keep the model on the GPU between calls
+#   "cpu"     = use the CPU
+residency = "offload"
+cpu_threads = 4          # torch CPU threads (leave cores for the game)
+low_priority = true      # run the companion at below-normal CPU priority
+# use Windows voices for voices that have no reference clips yet / if the engine fails to load
+fallback_to_sapi = true
+
+[calls]
+# where generated WAVs go (deleted after each call); relative = inside the companion folder.
+# The game process must be able to read this folder. Use a directory dedicated to calls.
+dir = "calls"
+max_seconds = 30         # longer audio is cut

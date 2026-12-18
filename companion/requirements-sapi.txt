@@ -1,0 +1,8 @@
+# Shared dependencies for the companion, including Windows speech synthesis.
+numpy>=1.26.4,<3
+scipy>=1.17.1,<2
+soundfile==0.14.0
+pyloudnorm==0.2.0
+lingua-language-detector==2.2.0
+psutil>=7.2.2,<8
+websockets==17.4

@@ -1,0 +1,14 @@
+# Companion with XTTS-v2 on Windows / Python 3.12.
+# Install the CPU or CUDA 12.6 PyTorch wheels first using the matching index in README.md.
+-r requirements-sapi.txt
+torch==2.8.0
+torchaudio==2.8.0
+
+# XTTS-v2 (maintained fork). The model weights are CPML (non-commercial): private use only.
+coqui-tts==0.28.0
+coqui-tts-trainer==0.4.0
+transformers==5.23.0
+six==1.17.0            # imported by coqui-tts but not declared as a dependency
+
+scikit-learn==1.9.1    # scripts/label_speakers.py (phone-bank speaker split)
+rapidfuzz==3.14.6      # scripts/label_speakers.py (subtitle <-> transcript matching)

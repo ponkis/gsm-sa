@@ -1,0 +1,5 @@
+display_name = "Cesar"
+subtitle_name = "Cesar"
+# built by scripts/build_voices.py from speaker-labeled game lines (see refs.md)
+refs = ["ref_01.wav", "ref_02.wav", "ref_03.wav", "ref_04.wav", "ref_05.wav", "ref_06.wav", "ref_07.wav", "ref_08.wav", "ref_09.wav", "ref_10.wav"]
+language = "en"
